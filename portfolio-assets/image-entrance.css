@@ -1,0 +1,30 @@
+/* Image-specific entrance motion: left-to-right per image row; top-to-bottom for single images.
+   Individual translate does not replace the original transforms used for cover
+   hover/press scaling, portrait cropping, or mascot wiggles. */
+@media (prefers-reduced-motion: no-preference) {
+  .image-entrance-right{--image-enter-x:-18px;--image-enter-y:0px}
+  .image-entrance-down{--image-enter-x:0px;--image-enter-y:-18px}
+  .image-entrance-pending{
+    opacity:0;
+    translate:var(--image-enter-x,0px) var(--image-enter-y,0px);
+  }
+  .image-entrance-pending:focus-within{
+    opacity:1;
+    translate:0 0;
+  }
+  .image-entrance-active{
+    animation:portfolio-image-enter .68s cubic-bezier(.22,.68,.23,1)
+      var(--image-enter-delay,0ms) both;
+  }
+  @keyframes portfolio-image-enter {
+    from{opacity:0;translate:var(--image-enter-x,0px) var(--image-enter-y,0px)}
+    to{opacity:1;translate:0 0}
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-entrance-pending,.image-entrance-active{
+    opacity:1!important;
+    translate:none!important;
+    animation:none!important;
+  }
+}
